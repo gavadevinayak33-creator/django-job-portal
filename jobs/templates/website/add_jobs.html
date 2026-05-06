@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Add Job</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Job Title">
+        <textarea name="skills" placeholder="Required Skills"></textarea>
+
+        <button type="submit">Add Job</button>
+    </form>
+</div>
+{% endblock %}

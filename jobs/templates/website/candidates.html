@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Candidate List</h2>
+
+{% for app in apps %}
+<div class="card">
+    <h3>{{ app.candidate.name }}</h3>
+    <p>Email: {{ app.candidate.email }}</p>
+    <p>Score: <b>{{ app.score }}%</b></p>
+
+    <div style="background:#eee; border-radius:5px;">
+        <div style="width:{{ app.score }}%; background:green; color:white; padding:5px;">
+            {{ app.score }}%
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card" style="max-width:500px; margin:auto;">
+    <h2 style="text-align:center;"> Edit Job</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Job Title</label>
+        <input type="text" name="title" value="{{ job.title }}" required>
+
+        <label>Required Skills</label>
+        <textarea name="skills" rows="4" required>{{ job.required_skills }}</textarea>
+
+        <button type="submit" style="width:100%;">Update Job</button>
+    </form>
+
+    <br>
+    <a href="/jobs/">
+        <button style="background:#555; width:100%;">⬅ Back</button>
+    </a>
+</div>
+
+{% endblock %}
